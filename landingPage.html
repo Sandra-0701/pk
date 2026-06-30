@@ -1,0 +1,742 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#574500",
+              "on-secondary-fixed-variant": "#474646",
+              "secondary-fixed-dim": "#c9c6c5",
+              "on-primary-fixed": "#241a00",
+              "tertiary-fixed-dim": "#c6c6c7",
+              surface: "#16130b",
+              "primary-container": "#d4af37",
+              "on-tertiary": "#2f3131",
+              "surface-container-lowest": "#110e07",
+              "inverse-on-surface": "#343027",
+              "on-error": "#690005",
+              "surface-tint": "#e9c349",
+              "surface-bright": "#3d392f",
+              "on-secondary-container": "#bab8b7",
+              error: "#ffb4ab",
+              "tertiary-fixed": "#e2e2e2",
+              "secondary-container": "#4a4949",
+              "on-primary-container": "#554300",
+              "on-surface": "#eae1d4",
+              "secondary-fixed": "#e5e2e1",
+              "on-secondary": "#313030",
+              "on-tertiary-fixed-variant": "#454747",
+              "on-tertiary-container": "#434546",
+              "surface-container": "#231f17",
+              primary: "#f2ca50",
+              tertiary: "#cecece",
+              "surface-variant": "#38342b",
+              background: "#16130b",
+              "surface-container-high": "#2d2a21",
+              "tertiary-container": "#b2b3b3",
+              "on-background": "#eae1d4",
+              "on-primary": "#3c2f00",
+              "surface-dim": "#16130b",
+              "on-surface-variant": "#d0c5af",
+              secondary: "#c9c6c5",
+              "inverse-primary": "#735c00",
+              "inverse-surface": "#eae1d4",
+              "outline-variant": "#4d4635",
+              "surface-container-highest": "#38342b",
+              "on-error-container": "#ffdad6",
+              "primary-fixed-dim": "#e9c349",
+              "on-tertiary-fixed": "#1a1c1c",
+              "error-container": "#93000a",
+              "primary-fixed": "#ffe088",
+              outline: "#99907c",
+              "on-secondary-fixed": "#1c1b1b",
+              "surface-container-low": "#1f1b13",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              gutter: "32px",
+              "stack-md": "40px",
+              "stack-lg": "80px",
+              "section-padding": "128px",
+              unit: "8px",
+              "stack-sm": "16px",
+              "margin-edge": "64px",
+            },
+            fontFamily: {
+              "label-sm": ["Manrope"],
+              "body-md": ["Manrope"],
+              "display-xl": ["Epilogue"],
+              "headline-lg": ["Epilogue"],
+              "body-lg": ["Manrope"],
+              "headline-md": ["Epilogue"],
+            },
+            fontSize: {
+              "label-sm": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.15em", fontWeight: "600" },
+              ],
+              "body-md": [
+                "16px",
+                {
+                  lineHeight: "1.6",
+                  letterSpacing: "0.01em",
+                  fontWeight: "400",
+                },
+              ],
+              "display-xl": [
+                "80px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "0.08em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "48px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "1.8",
+                  letterSpacing: "0.02em",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-md": [
+                "32px",
+                {
+                  lineHeight: "1.3",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glow-gold {
+        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.15));
+      }
+      .glass-dark {
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      }
+
+      /* Scroll Animation Utilities */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-scale.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#0A0A0A] text-on-surface font-body-md selection:bg-primary selection:text-on-primary"
+  >
+    <!-- Top Navigation Bar -->
+    <nav
+      class="fixed top-0 w-full z-[100] flex justify-between items-center px-12 h-24 bg-[#0A0A0A]/80 backdrop-blur-2xl border-b border-amber-500/10 shadow-[0_4px_30px_rgba(212,175,55,0.05)]"
+    >
+      <div class="flex items-center gap-12">
+        <img
+          alt="PRASOBHANCK Logo"
+          class="h-8 w-auto"
+          src="./logo prasobhanck-02.png"
+        />
+      </div>
+      <div class="hidden md:flex gap-12 items-center">
+        <a
+          class="font-['Epilogue'] tracking-[0.15em] text-xs uppercase text-amber-500 border-b border-amber-500 font-bold pb-1 hover:text-amber-400 hover:tracking-[0.2em] transition-all duration-500"
+          href="#"
+          >COLLECTIONS</a
+        >
+        <a
+          class="font-['Epilogue'] tracking-[0.15em] text-xs uppercase text-zinc-400 font-medium hover:text-amber-400 hover:tracking-[0.2em] transition-all duration-500"
+          href="#"
+          >HERITAGE</a
+        >
+        <a
+          class="font-['Epilogue'] tracking-[0.15em] text-xs uppercase text-zinc-400 font-medium hover:text-amber-400 hover:tracking-[0.2em] transition-all duration-500"
+          href="#"
+          >BOUTIQUES</a
+        >
+        <a
+          class="font-['Epilogue'] tracking-[0.15em] text-xs uppercase text-zinc-400 font-medium hover:text-amber-400 hover:tracking-[0.2em] transition-all duration-500"
+          href="#"
+          >STORIES</a
+        >
+      </div>
+      <div class="flex items-center gap-8 text-amber-500">
+        <button
+          class="material-symbols-outlined hover:opacity-70 transition-opacity"
+        >
+          person
+        </button>
+        <button
+          class="material-symbols-outlined hover:opacity-70 transition-opacity"
+        >
+          shopping_bag
+        </button>
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <section
+      class="relative h-screen w-full flex items-center justify-center overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          class="absolute inset-0 w-full h-full object-cover object-[50%_20%] opacity-60"
+          data-alt="A high-end luxury lifestyle photography shot in a grand, minimalist architectural space. Warm, golden hour light filters through large floor-to-ceiling windows, illuminating a lone piece of bespoke furniture. The color palette is dominated by deep blacks and rich golden highlights, creating an atmosphere of quiet opulence and exclusive modern minimalism."
+          src="./image1.png"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0A]/40 to-[#0A0A0A]"
+        ></div>
+      </div>
+      <div class="relative z-10 text-center max-w-4xl px-gutter reveal">
+        <span
+          class="font-label-sm text-primary uppercase tracking-[0.4em] mb-stack-sm block"
+          >Established</span
+        >
+        <h1 class="font-display-xl text-on-surface mb-stack-md leading-none">
+          PRASOBHANCK
+        </h1>
+        <p class="font-body-lg text-secondary/80 max-w-2xl mx-auto mb-stack-lg">
+          Crafting the invisible bridge between heritage and future. An
+          invitation to a world where silence is the ultimate luxury.
+        </p>
+        <div class="flex justify-center gap-gutter">
+          <button
+            class="bg-primary-container text-on-primary font-label-sm px-10 py-5 tracking-[0.2em] hover:brightness-110 transition-all duration-300"
+          >
+            EXPLORE COLLECTIONS
+          </button>
+        </div>
+      </div>
+      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce">
+        <span class="material-symbols-outlined text-primary"
+          >keyboard_double_arrow_down</span
+        >
+      </div>
+    </section>
+
+    <!-- The Savoir-Faire (Bento-style Grid) -->
+    <section class="py-section-padding bg-[#0D0D0D]">
+      <div class="max-w-[1400px] mx-auto px-12">
+        <div class="text-center mb-stack-lg reveal">
+          <span
+            class="font-label-sm text-primary tracking-[0.3em] uppercase block mb-4"
+            >Mastery</span
+          >
+          <h2 class="font-headline-lg text-on-surface">THE SAVOIR-FAIRE</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Large Card -->
+          <div
+            class="md:col-span-2 relative group overflow-hidden bg-surface-container h-[600px] reveal"
+          >
+            <img
+              class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-1000"
+              data-alt="A master craftsman's hands working with precision."
+              src="./image2.png"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent p-12 flex flex-col justify-end"
+            >
+              <h3 class="font-headline-md text-primary mb-4">
+                Precision Engineering
+              </h3>
+              <p class="font-body-md text-secondary max-w-sm">
+                Every millimeter is scrutinized. Every curve is intentional. Our
+                workshop is where time stands still.
+              </p>
+            </div>
+          </div>
+          <!-- Small Cards -->
+          <div class="flex flex-col gap-8 reveal">
+            <div
+              class="bg-surface-container-high p-12 h-1/2 flex flex-col justify-center border-l-2 border-primary/30 hover:bg-surface-container-highest transition-colors duration-500"
+            >
+              <span class="material-symbols-outlined text-primary text-4xl mb-6"
+                >diamond</span
+              >
+              <h4 class="font-headline-md text-on-surface mb-2">
+                Rare Materials
+              </h4>
+              <p class="font-body-md text-on-surface-variant">
+                Sourced from the furthest reaches of the globe for unmatched
+                purity.
+              </p>
+            </div>
+            <div
+              class="bg-surface-container-high p-12 h-1/2 flex flex-col justify-center border-l-2 border-primary/30 hover:bg-surface-container-highest transition-colors duration-500"
+            >
+              <span class="material-symbols-outlined text-primary text-4xl mb-6"
+                >draw</span
+              >
+              <h4 class="font-headline-md text-on-surface mb-2">
+                Bespoke Design
+              </h4>
+              <p class="font-body-md text-on-surface-variant">
+                Your vision, translated into an eternal legacy by our design
+                house.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- The Maison -->
+    <section class="py-section-padding px-12 relative overflow-hidden">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-32"
+      >
+        <div class="w-full md:w-1/2 order-2 md:order-1 reveal">
+          <div class="aspect-square bg-surface-container relative">
+            <img
+              class="w-full h-full object-cover p-12 reveal-scale"
+              data-alt="An architectural shot of a modern luxury boutique interior."
+              src="./image3.png"
+            />
+            <div
+              class="absolute -top-8 -right-8 w-40 h-40 border border-primary/10"
+            ></div>
+          </div>
+        </div>
+        <div class="w-full md:w-1/2 order-1 md:order-2 reveal">
+          <h2 class="font-display-xl text-primary mb-stack-md leading-tight">
+            THE MAISON
+          </h2>
+          <p
+            class="font-body-lg text-on-surface-variant mb-stack-md leading-relaxed"
+          >
+            Located in the heart of the historic district, the Maison
+            PRASOBHANCK is more than a flagship; it is a sanctuary for those who
+            appreciate the finer things in life.
+          </p>
+          <p class="font-body-md text-secondary mb-stack-lg italic">
+            "A space where time bows to beauty, and every shadow tells a story
+            of elegance."
+          </p>
+          <a
+            class="inline-flex items-center gap-4 text-primary font-label-sm group"
+            href="#"
+          >
+            BOOK A PRIVATE VIEWING
+            <span
+              class="material-symbols-outlined group-hover:translate-x-2 transition-transform"
+              >arrow_forward</span
+            >
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- The Essentials Product Grid -->
+    <section class="py-section-padding bg-[#0A0A0A]">
+      <div class="max-w-[1400px] mx-auto px-12">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-stack-lg reveal"
+        >
+          <div>
+            <span
+              class="font-label-sm text-primary tracking-[0.3em] uppercase block mb-4"
+              >Collection</span
+            >
+            <h2 class="font-headline-lg text-on-surface">THE ESSENTIALS</h2>
+          </div>
+          <div class="flex gap-4">
+            <button
+              class="w-12 h-12 border border-primary/20 flex items-center justify-center text-primary hover:bg-primary/10 transition-colors"
+            >
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button
+              class="w-12 h-12 border border-primary/20 flex items-center justify-center text-primary hover:bg-primary/10 transition-colors"
+            >
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+          <!-- Product 1 -->
+          <div class="group reveal">
+            <div
+              class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative"
+            >
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Luxury golden jewelry cuff"
+                src="./image4.png"
+              />
+              <div
+                class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <button class="bg-primary p-3 text-on-primary">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-label-sm text-primary/60 mb-1">ACCESSORIES</p>
+            <h3 class="font-body-lg text-on-surface font-semibold">
+              THE AUREA CUFF
+            </h3>
+            <p class="font-label-sm text-primary mt-2">€1,250</p>
+          </div>
+          <!-- Product 2 -->
+          <div class="group reveal" style="transition-delay: 100ms">
+            <div
+              class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative"
+            >
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Luxury fragrance bottle"
+                src="./image5.png"
+              />
+              <div
+                class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <button class="bg-primary p-3 text-on-primary">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-label-sm text-primary/60 mb-1">FRAGRANCE</p>
+            <h3 class="font-body-lg text-on-surface font-semibold">
+              NOCTURNE N°5
+            </h3>
+            <p class="font-label-sm text-primary mt-2">€380</p>
+          </div>
+          <!-- Product 3 -->
+          <div class="group reveal" style="transition-delay: 200ms">
+            <div
+              class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative"
+            >
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Handmade luxury leather shoes"
+                src="./image6.png"
+              />
+              <div
+                class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <button class="bg-primary p-3 text-on-primary">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-label-sm text-primary/60 mb-1">FOOTWEAR</p>
+            <h3 class="font-body-lg text-on-surface font-semibold">
+              THE SOJOURN DERBY
+            </h3>
+            <p class="font-label-sm text-primary mt-2">€2,100</p>
+          </div>
+          <!-- Product 4 -->
+          <div class="group reveal" style="transition-delay: 300ms">
+            <div
+              class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative"
+            >
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="High-fashion architectural leather handbag"
+                src="./image7.png"
+              />
+              <div
+                class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <button class="bg-primary p-3 text-on-primary">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-label-sm text-primary/60 mb-1">LEATHER GOODS</p>
+            <h3 class="font-body-lg text-on-surface font-semibold">
+              MONOLITH TOTE
+            </h3>
+            <p class="font-label-sm text-primary mt-2">€4,800</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- The Art of Gifting -->
+    <section
+      class="py-section-padding bg-surface-container-lowest relative overflow-hidden"
+    >
+      <div
+        class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12"
+      ></div>
+      <div
+        class="max-w-7xl mx-auto px-12 flex flex-col md:flex-row items-center gap-16 relative z-10"
+      >
+        <div class="w-full md:w-1/2 reveal">
+          <span class="font-label-sm text-primary tracking-[0.2em] mb-4 block"
+            >Celebration</span
+          >
+          <h2 class="font-headline-lg text-on-surface mb-stack-md">
+            THE ART OF GIFTING
+          </h2>
+          <p class="font-body-lg text-on-surface-variant mb-stack-lg">
+            Transform a simple gesture into an unforgettable moment. Our
+            signature black and gold packaging is designed to be as cherished as
+            the gift itself.
+          </p>
+          <ul class="space-y-4 mb-stack-lg">
+            <li
+              class="flex items-center gap-4 font-body-md text-secondary reveal"
+              style="transition-delay: 100ms"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                data-weight="fill"
+                >check_circle</span
+              >
+              Complimentary bespoke wrapping
+            </li>
+            <li
+              class="flex items-center gap-4 font-body-md text-secondary reveal"
+              style="transition-delay: 200ms"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                data-weight="fill"
+                >check_circle</span
+              >
+              Hand-calligraphed notes
+            </li>
+            <li
+              class="flex items-center gap-4 font-body-md text-secondary reveal"
+              style="transition-delay: 300ms"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                data-weight="fill"
+                >check_circle</span
+              >
+              White-glove concierge delivery
+            </li>
+          </ul>
+          <button
+            class="bg-primary text-on-primary font-label-sm px-12 py-5 tracking-[0.2em] hover:bg-primary/90 transition-all reveal"
+          >
+            GIFT CURATOR
+          </button>
+        </div>
+        <div class="w-full md:w-1/2 reveal-scale">
+          <img
+            class="w-full shadow-2xl"
+            data-alt="Luxury gift packaging with gold silk ribbon"
+            src="./image8.png"
+          />
+        </div>
+      </div>
+    </section>
+    <!-- PRASOBHANCK Stories -->
+    <section class="py-section-padding px-12">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="text-center mb-stack-lg reveal">
+          <h2 class="font-headline-lg text-on-surface">PRASOBHANCK STORIES</h2>
+          <div class="w-12 h-1 bg-primary mx-auto mt-6"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="relative group cursor-pointer overflow-hidden reveal">
+            <div class="aspect-video bg-surface-container overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Cinematic street shot in Milan at dusk"
+                src="./image9.png"
+              />
+            </div>
+            <div class="mt-8">
+              <h3
+                class="font-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                Autumn in Milan: A Journey through Silk
+              </h3>
+              <p class="font-body-md text-on-surface-variant mt-4">
+                Discover the inspiration behind our latest seasonal palette,
+                drawn from the twilight shadows of the Lombardy capital.
+              </p>
+            </div>
+          </div>
+          <div
+            class="relative group cursor-pointer overflow-hidden reveal"
+            style="transition-delay: 200ms"
+          >
+            <div class="aspect-video bg-surface-container overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Portrait of a master artisan in studio"
+                src="./image10.png"
+              />
+            </div>
+            <div class="mt-8">
+              <h3
+                class="font-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                The Alchemist of Form: Meet our Lead Designer
+              </h3>
+              <p class="font-body-md text-on-surface-variant mt-4">
+                An exclusive look into the creative process that defines our
+                signature architectural silhouettes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- The Journal Newsletter -->
+    <section class="py-32 bg-[#0A0A0A] border-t border-primary/10">
+      <div class="max-w-3xl mx-auto px-12 text-center reveal">
+        <h2 class="font-headline-md text-primary mb-6">THE JOURNAL</h2>
+        <p
+          class="font-body-md text-on-surface-variant mb-12 uppercase tracking-widest text-sm"
+        >
+          Join our inner circle for exclusive access and narratives.
+        </p>
+        <form class="flex flex-col md:flex-row gap-4">
+          <input
+            class="flex-grow bg-transparent border-b border-primary/30 text-on-surface px-4 py-4 focus:outline-none focus:border-primary transition-colors font-label-sm"
+            placeholder="YOUR EMAIL ADDRESS"
+            type="email"
+          />
+          <button
+            class="bg-primary text-on-primary font-label-sm px-10 py-4 tracking-widest hover:brightness-110 transition-all"
+            type="submit"
+          >
+            SUBSCRIBE
+          </button>
+        </form>
+        <p class="mt-8 text-[10px] text-secondary/40 tracking-widest">
+          BY SUBSCRIBING, YOU AGREE TO OUR PRIVACY POLICY.
+        </p>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-[#0A0A0A] w-full border-t border-amber-500/10 mt-32">
+      <div
+        class="max-w-7xl mx-auto px-8 py-20 flex flex-col items-center gap-12"
+      >
+        <img
+          alt="PRASOBHANCK Logo"
+          class="h-6 w-auto opacity-80"
+          src="./logo prasobhanck-02.png"
+        />
+        <div class="flex flex-wrap justify-center gap-12">
+          <a
+            class="font-['Epilogue'] text-[10px] tracking-widest uppercase text-zinc-500 hover:text-amber-500 transition-colors duration-300"
+            href="#"
+            >Privacy Policy</a
+          >
+          <a
+            class="font-['Epilogue'] text-[10px] tracking-widest uppercase text-zinc-500 hover:text-amber-500 transition-colors duration-300"
+            href="#"
+            >Terms of Service</a
+          >
+          <a
+            class="font-['Epilogue'] text-[10px] tracking-widest uppercase text-zinc-500 hover:text-amber-500 transition-colors duration-300"
+            href="#"
+            >Shipping &amp; Returns</a
+          >
+          <a
+            class="font-['Epilogue'] text-[10px] tracking-widest uppercase text-zinc-500 hover:text-amber-500 transition-colors duration-300"
+            href="#"
+            >Contact Us</a
+          >
+          <a
+            class="font-['Epilogue'] text-[10px] tracking-widest uppercase text-zinc-500 hover:text-amber-500 transition-colors duration-300"
+            href="#"
+            >The Journal</a
+          >
+        </div>
+        <div class="flex gap-8 text-primary">
+          <a
+            class="material-symbols-outlined hover:scale-95 duration-200"
+            href="#"
+            >public</a
+          >
+          <a
+            class="material-symbols-outlined hover:scale-95 duration-200"
+            href="#"
+            >camera</a
+          >
+          <a
+            class="material-symbols-outlined hover:scale-95 duration-200"
+            href="#"
+            >play_circle</a
+          >
+        </div>
+        <p
+          class="font-['Epilogue'] text-[10px] tracking-widest uppercase text-zinc-500 mt-8"
+        >
+          © 2026 PRASOBHANCK. ALL RIGHTS RESERVED.
+        </p>
+      </div>
+    </footer>
+    <script>
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal, .reveal-scale");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      // Initial check
+      window.addEventListener("load", reveal);
+    </script>
+  </body>
+</html>

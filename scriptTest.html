@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Animation Example</title>
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* പേജ് സ്ക്രോൾ ചെയ്യാൻ വേണ്ടി നൽകിയിരിക്കുന്ന താൽക്കാലിക സ്പേസ് */
+    .spacer {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ddd;
+      font-size: 24px;
+    }
+
+    /* 1. ആനിമേഷൻ ചെയ്യുന്നതിന് മുൻപുള്ള അവസ്ഥ (Initial State) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px); /* 50px താഴേക്ക് മാറ്റി നിർത്തുന്നു */
+      transition: all 1s ease-of-out; /* ആനിമേഷൻ സ്മൂത്ത് ആകാൻ */
+      
+      /* കാർഡിന്റെ ഡിസൈൻ */
+      background-color: #fff;
+      padding: 40px;
+      margin: 50px auto;
+      max-width: 500px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* 2. Intersection Observer വഴി 'active' ക്ലാസ് വരുമ്പോൾ ഉള്ള അവസ്ഥ */
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0); /* പഴയ സ്ഥാനത്തേക്ക് തിരികെ വരുന്നു */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spacer">
+    <p>താഴേക്ക് സ്ക്രോൾ ചെയ്യൂ... 👇</p>
+  </div>
+
+  <div class="reveal">
+    <h2>ഹലോ വേൾഡ്!</h2>
+    <p>ഞാൻ സ്ക്രോൾ ചെയ്ത് എത്തുമ്പോൾ മാത്രം പ്രത്യക്ഷപ്പെടുന്ന ബോക്സ് ആണ്.</p>
+  </div>
+
+  <div class="reveal">
+    <h2>രണ്ടാമത്തെ ബോക്സ്</h2>
+    <p>Intersection Observer ഉള്ളതുകൊണ്ട് ഇത് വളരെ സ്മൂത്ത് ആയി വർക്ക് ചെയ്യും.</p>
+  </div>
+
+  <div class="spacer">
+    <p>പേജിന്റെ അവസാനം! 🚀</p>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active'); // സ്ക്രീനിൽ കാണുമ്പോൾ active ക്ലാസ് ചേർക്കുന്നു
+        }
+      });
+    }, {
+      threshold: 0.1 // എലമെന്റിന്റെ 10% ഭാഗം സ്ക്രീനിൽ കാണുമ്പോൾ ആനിമേഷൻ തുടങ്ങും
+    });
+
+    // പേജിലുള്ള എല്ലാ .reveal ക്ലാസുകളെയും സെലക്ട് ചെയ്ത് ഒബ്സർവർ ലിങ്ക് ചെയ്യുന്നു
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>

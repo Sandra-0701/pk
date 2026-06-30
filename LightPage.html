@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Serif:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#7f7663",
+                        "background": "#fbf9f9",
+                        "surface-tint": "#735c00",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary-container": "#d4af37",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-primary-fixed": "#241a00",
+                        "primary": "#735c00",
+                        "tertiary-container": "#b2b3b3",
+                        "inverse-surface": "#303031",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-variant": "#e3e2e2",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "secondary-fixed": "#e2e2e2",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-dim": "#dbdad9",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#434546",
+                        "outline-variant": "#d0c5af",
+                        "tertiary": "#5d5f5f",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface": "#fbf9f9",
+                        "on-secondary-container": "#646464",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-background": "#1b1c1c",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#554300",
+                        "error": "#ba1a1a",
+                        "surface-container": "#efeded",
+                        "on-secondary-fixed-variant": "#474747",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-container-highest": "#e3e2e2",
+                        "surface-container-high": "#e9e8e7",
+                        "primary-fixed": "#ffe088",
+                        "inverse-primary": "#e9c349",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#5e5e5e",
+                        "secondary-container": "#e2e2e2",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fbf9f9",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#4d4635",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "24px",
+                        "margin-desktop": "80px",
+                        "unit": "8px",
+                        "section-gap": "160px",
+                        "gutter": "32px",
+                        "stack-md": "40px",
+                        "stack-lg": "80px",
+                        "stack-sm": "16px",
+                        "section-padding": "128px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Serif"],
+                        "headline-lg": ["Noto Serif"],
+                        "nav-link": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-lg": ["Noto Serif"],
+                        "body-md": ["Manrope"],
+                        "headline-lg-mobile": ["Noto Serif"],
+                        "body-lg": ["Manrope"],
+                        "display-xl": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "nav-link": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "display-xl": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "300"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-[100] flex justify-between items-center px-12 h-24 bg-surface/80 backdrop-blur-2xl border-b border-primary/10">
+<div class="flex items-center gap-12">
+<img alt="PRASOBHANCK Logo" class="h-8 w-auto" src="./logo prasobhanck-02.png"/>
+</div>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-nav-link text-primary border-b border-primary pb-1 hover:text-primary-container transition-all duration-500" href="#">COLLECTIONS</a>
+<a class="font-nav-link text-on-surface/60 hover:text-primary transition-all duration-500" href="#">HERITAGE</a>
+<a class="font-nav-link text-on-surface/60 hover:text-primary transition-all duration-500" href="#">BOUTIQUES</a>
+<a class="font-nav-link text-on-surface/60 hover:text-primary transition-all duration-500" href="#">STORIES</a>
+</div>
+<div class="flex items-center gap-8 text-primary">
+<button class="material-symbols-outlined hover:opacity-70 transition-opacity">person</button>
+<button class="material-symbols-outlined hover:opacity-70 transition-opacity">shopping_bag</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-surface-dim">
+<img class="w-full h-full object-cover opacity-80" src="./Assets/pk27.png"/>
+</div>
+<div class="relative z-10 text-center flex flex-col items-center max-w-4xl px-margin-mobile">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-8">Architectural Silence</h1>
+<p class="font-body-lg text-body-lg text-secondary mb-12 max-w-2xl tracking-wide">Defining the new era of quiet luxury through meticulously crafted collections and spatial harmony.</p>
+<a class="bg-primary-container text-on-primary font-label-sm px-10 py-5 tracking-[0.2em] uppercase hover:brightness-110 transition-all duration-300" href="#">Explore Collections</a>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Scroll</span>
+<div class="w-px h-16 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+
+<!-- The Savoir-Faire (Bento-style Grid) -->
+<section class="py-section-padding bg-surface-container-low">
+<div class="max-w-[1400px] mx-auto px-12">
+<div class="text-center mb-stack-lg reveal">
+<span class="font-label-sm text-primary tracking-[0.3em] uppercase block mb-4">Mastery</span>
+<h2 class="font-headline-lg text-on-surface">THE SAVOIR-FAIRE</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Large Card -->
+<div class="md:col-span-2 relative group overflow-hidden bg-surface-container h-[600px] reveal shadow-sm">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIZwGvNx63xF8YswsMta-yEVJjq4gcd4waOkC3g3IlrFKXxawNzNg1NCaVvUTG_jOGzziwp8IyDsHC0cJBPpideVb3XiOtnYMBTmG1x5tOOlI2SRrHavi-mR-XD7SCiEWGAlc0P1ogL6bpnKRixXRgWAYNfT5T-mZoRm7fMm3HPUIdtmhgsNnLWfor2j5_UfsI3pvUYnhkOjI7r9ca13YzpfQub-UFi6eG1eW6YtLOXMwuYmYRGFZ-8yyWLl8mbXf8DGa45-jtD3E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent p-12 flex flex-col justify-end">
+<h3 class="font-headline-md text-primary mb-4">Precision Engineering</h3>
+<p class="font-body-md text-on-surface-variant max-w-sm">Every millimeter is scrutinized. Every curve is intentional. Our workshop is where time stands still.</p>
+</div>
+</div>
+<!-- Small Cards -->
+<div class="flex flex-col gap-8 reveal">
+<div class="bg-surface p-12 h-1/2 flex flex-col justify-center border-l-2 border-primary/30 hover:bg-surface-container transition-colors duration-500 shadow-sm">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">diamond</span>
+<h4 class="font-headline-md text-on-surface mb-2">Rare Materials</h4>
+<p class="font-body-md text-on-surface-variant">Sourced from the furthest reaches of the globe for unmatched purity.</p>
+</div>
+<div class="bg-surface p-12 h-1/2 flex flex-col justify-center border-l-2 border-primary/30 hover:bg-surface-container transition-colors duration-500 shadow-sm">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">draw</span>
+<h4 class="font-headline-md text-on-surface mb-2">Bespoke Design</h4>
+<p class="font-body-md text-on-surface-variant">Your vision, translated into an eternal legacy by our design house.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Maison -->
+<section class="py-section-padding px-12 relative overflow-hidden bg-surface">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-32">
+<div class="w-full md:w-1/2 order-2 md:order-1 reveal">
+<div class="aspect-square bg-surface-container relative shadow-lg">
+<img class="w-full h-full object-cover p-12 reveal-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ICWCSFePjdtxXtqaZt4Ds_cqGQeN7xcMNcDC30_y3LEGR69LjrfKo6FYLLKcFhMsKisxBPTVJU-0lDr9kCcsqm9FOKsiz1A03CVIGjmv-yfPSRrhU612JgJm8iMyCHqWXAKG0qEVywqe17tyNvEJHi5G-YWIyBFsk3Uj1Rn6yLN9PMd_A5iFG-iRPQT7rpjqu_0KDc4aHIB1_3dA8TwDjk65Lub5iiLiu6QrplDmSgegggDH02bgGSH4tzbdAGzwApMR7DgxHuE"/>
+<div class="absolute -top-8 -right-8 w-40 h-40 border border-primary/10"></div>
+</div>
+</div>
+<div class="w-full md:w-1/2 order-1 md:order-2 reveal">
+<h2 class="font-display-xl text-primary mb-stack-md leading-tight">THE MAISON</h2>
+<p class="font-body-lg text-on-surface-variant mb-stack-md leading-relaxed">
+                    Located in the heart of the historic district, the Maison PRASOBHANCK is more than a flagship; it is a sanctuary for those who appreciate the finer things in life. 
+                </p>
+<p class="font-body-md text-secondary mb-stack-lg italic">
+                    "A space where time bows to beauty, and every shadow tells a story of elegance."
+                </p>
+<a class="inline-flex items-center gap-4 text-primary font-label-sm group" href="#">
+                    BOOK A PRIVATE VIEWING
+                    <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- The Essentials Product Grid -->
+<section class="py-section-padding bg-surface-container-lowest">
+<div class="max-w-[1400px] mx-auto px-12">
+<div class="flex flex-col md:flex-row justify-between items-end mb-stack-lg reveal">
+<div>
+<span class="font-label-sm text-primary tracking-[0.3em] uppercase block mb-4">Collection</span>
+<h2 class="font-headline-lg text-on-surface">THE ESSENTIALS</h2>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 border border-primary/20 flex items-center justify-center text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 border border-primary/20 flex items-center justify-center text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Product 1 -->
+<div class="group reveal">
+<div class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOuSGMk7Xive1qe2T8wCe0wK5nFAgW-YhKHdtLNO6_k73vkLaXIf7XVYOOGko9FeFEZuhZIII8BjgVfps6wXMfAt2B0fYlcMw86el6tv4QPh2SMlv8Pz3sgc_KbHd2KnB_v9uFfkZY6dBLuSQcUjqpYLYHg4P2KXG59-kEEPwcjZfyHZqk29lZwDTeMMW2YG6woZJefj3EbamAepTJuyrb8twMbrWiOAt1bSN_oC929yOSahsN4dyLoNZJPg4Imamn70L7L0Lif-0"/>
+<div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-primary p-3 text-on-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-primary/60 mb-1">ACCESSORIES</p>
+<h3 class="font-body-lg text-on-surface font-semibold">THE AUREA CUFF</h3>
+<p class="font-label-sm text-primary mt-2">€1,250</p>
+</div>
+<!-- Product 2 -->
+<div class="group reveal" style="transition-delay: 100ms;">
+<div class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDthOgpgD3XcbBZ3YipIMMmL1iFWx5r336e3NUQrEZl8z0MxQ-NqkfUnUh6yHJzO9a1BveK4INrMM79q0WtMNZqm9j8jH7qPxR2ndUnoXNBUzBcEHfs5Y-CuqY7gq1Hc1G8oHFOy14Y6o4AdBdqcrpsjXl0vz-eySAUMgUSvKbjP2WOUbu07Y_RALpQAzhVozOIwdI6vQeOHCF-y2txDf5IpwN_uebJfwqORH83rbNYoEH3JZemJcVW0266_QG2zjk5mJ8dO5jWaw8"/>
+<div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-primary p-3 text-on-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-primary/60 mb-1">FRAGRANCE</p>
+<h3 class="font-body-lg text-on-surface font-semibold">NOCTURNE N°5</h3>
+<p class="font-label-sm text-primary mt-2">€380</p>
+</div>
+<!-- Product 3 -->
+<div class="group reveal" style="transition-delay: 200ms;">
+<div class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ8JuRtp66QFsYNWJfoVeMzWJWQm_79Fpoi78c-SoBIEYDj-o--ugB3P8YJxlmNfzu7sj-wikwRAw6r6S8YXCkbhqj9iysSh6PYcHRGQt-WzV6HxYlTcKrlVrQqbzEyW7pyVh-0OGQESUl69Tg6XvxQC2SX2vqamsSxmj222hPvfs4OF-9H_tKetcOISL6IbuxC2uQAX7f0QCrrKDcJ7_p8HNYvT3WLBwAAm5jlX956_qEPFmMAclyV1D1F5bczvVBCfXuEY_uFoc"/>
+<div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-primary p-3 text-on-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-primary/60 mb-1">FOOTWEAR</p>
+<h3 class="font-body-lg text-on-surface font-semibold">THE SOJOURN DERBY</h3>
+<p class="font-label-sm text-primary mt-2">€2,100</p>
+</div>
+<!-- Product 4 -->
+<div class="group reveal" style="transition-delay: 300ms;">
+<div class="aspect-[3/4] bg-surface-container mb-stack-sm overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5eXzYte_R0vwt6nRrQGDXXBH8EbDLp1sKga2noaN9rpLxSUf47i03qzskpuZBuS_17nLiqpIwcEpZ3dJeM34QnD9CpqQ9_yJqEr7qBT8ebgEtNb-r-8okstE2VQN5GhdkPQcKSZIP0ccQADbwEFG9G1KMftqtm5rCYP5c_QhkcyrHZXmW8uIuvjdpQm10hVcup_pcdvkBji8Oznk4PEHSc4mANIX_9tGcXOP_hIXhT7hXrDOqhfnT1EtKzEVSqfwruHu3mTJ1tT4"/>
+<div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-primary p-3 text-on-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-primary/60 mb-1">LEATHER GOODS</p>
+<h3 class="font-body-lg text-on-surface font-semibold">MONOLITH TOTE</h3>
+<p class="font-label-sm text-primary mt-2">€4,800</p>
+</div>
+</div>
+</div>
+</section>
+<!-- The Art of Gifting -->
+<section class="py-section-padding bg-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12"></div>
+<div class="max-w-7xl mx-auto px-12 flex flex-col md:flex-row items-center gap-16 relative z-10">
+<div class="w-full md:w-1/2 reveal">
+<span class="font-label-sm text-primary tracking-[0.2em] mb-4 block">Celebration</span>
+<h2 class="font-headline-lg text-on-surface mb-stack-md">THE ART OF GIFTING</h2>
+<p class="font-body-lg text-on-surface-variant mb-stack-lg">
+                    Transform a simple gesture into an unforgettable moment. Our signature black and gold packaging is designed to be as cherished as the gift itself.
+                </p>
+<ul class="space-y-4 mb-stack-lg">
+<li class="flex items-center gap-4 font-body-md text-on-surface/80 reveal" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined text-primary" data-weight="fill">check_circle</span>
+                        Complimentary bespoke wrapping
+                    </li>
+<li class="flex items-center gap-4 font-body-md text-on-surface/80 reveal" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined text-primary" data-weight="fill">check_circle</span>
+                        Hand-calligraphed notes
+                    </li>
+<li class="flex items-center gap-4 font-body-md text-on-surface/80 reveal" style="transition-delay: 300ms;">
+<span class="material-symbols-outlined text-primary" data-weight="fill">check_circle</span>
+                        White-glove concierge delivery
+                    </li>
+</ul>
+<button class="bg-primary text-on-primary font-label-sm px-12 py-5 tracking-[0.2em] hover:bg-primary/90 transition-all reveal">GIFT CURATOR</button>
+</div>
+<div class="w-full md:w-1/2 reveal-scale">
+<img class="w-full shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuLH57Oo0GZUp2BBxipWS_7mK9GYscaAIEb41Stvsf6ci5OtD4MB6LOvdsjBLLoQSU_bHkwqlbF-irqzXOLfUcCh70LnYQSXAf9bvSsO1S0oyVX0vEnTogzid13yx3-H7LJrMwuUrQwKT6TBvq1Dces1K_xFiYQ1zT416sBViaRyZM03qBA-8RTe36vSuD-UBg3Kw2m0tOeZIjYQHOibYIHpdv5b4ZXkydsxVk11VRP_L2DFn0RKsfXGDWbqgQSU0V0tI7-L1DVRQ"/>
+</div>
+</div>
+</section>
+<!-- PRASOBHANCK Stories -->
+<section class="py-section-padding px-12 bg-surface">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-stack-lg reveal">
+<h2 class="font-headline-lg text-on-surface">PRASOBHANCK STORIES</h2>
+<div class="w-12 h-1 bg-primary mx-auto mt-6"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="relative group cursor-pointer overflow-hidden reveal">
+<div class="aspect-video bg-surface-container overflow-hidden shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD87aQ10aCEASi61XKu8hHsEipsi1ZWEdxD3jmD1rt_BnoJvo9gntPOpCL-QpBfSBeBVVVdXM-n1M45J24Y6eGIsSMHf2GT0jIKIoy-0kAffSbwPjTcHbkcPOG6v-voL3eVZw8dt_S025GKXZaAKfFaGQNlrzVLmzFqmj6ybF8FYj5dqlZ0Rg8NtU7-FFKdhc2Nnyy2KrL0VOON8ZQGo4HwzmeWal6egp01iiV6WRkL6XDXOXpDFYzQq-f3pZVYbj_T68oX-yoVLn4"/>
+</div>
+<div class="mt-8">
+<h3 class="font-headline-md text-on-surface group-hover:text-primary transition-colors">Autumn in Milan: A Journey through Silk</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Discover the inspiration behind our latest seasonal palette, drawn from the twilight shadows of the Lombardy capital.</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden reveal" style="transition-delay: 200ms;">
+<div class="aspect-video bg-surface-container overflow-hidden shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD772lihh3r6o248QXcRKZyOFkGwBn-mn61anYLl9-vRAIR-Ufav3vvtytehPWOl-69upNEN7ivhZ_50TgoYWfQmpn2pXE5_sir6ihcpbttHZ5PjW0g7fmu-9bvxjXvUdxCA1RAYCHvbKX4Vw8_j78dTPj8AP48Qi2jHBcUmEwrAR87_uJtYhsyHjxGmZkJRpUeoI4taC64yo7nCjHbcdnpfK8x4TOWMzRi51ojZcSGr23Hz7fkEezf8K6s5MbVZ_ivaiKBOwKd80c"/>
+</div>
+<div class="mt-8">
+<h3 class="font-headline-md text-on-surface group-hover:text-primary transition-colors">The Alchemist of Form: Meet our Lead Designer</h3>
+<p class="font-body-md text-on-surface-variant mt-4">An exclusive look into the creative process that defines our signature architectural silhouettes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Journal Newsletter -->
+<section class="py-32 bg-surface-container-low border-t border-primary/10">
+<div class="max-w-3xl mx-auto px-12 text-center reveal">
+<h2 class="font-headline-md text-primary mb-6">THE JOURNAL</h2>
+<p class="font-body-md text-on-surface-variant mb-12 uppercase tracking-widest text-sm">Join our inner circle for exclusive access and narratives.</p>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-transparent border-b border-primary/30 text-on-surface px-4 py-4 focus:outline-none focus:border-primary transition-colors font-label-sm" placeholder="YOUR EMAIL ADDRESS" type="email"/>
+<button class="bg-primary text-on-primary font-label-sm px-10 py-4 tracking-widest hover:brightness-110 transition-all" type="submit">SUBSCRIBE</button>
+</form>
+<p class="mt-8 text-[10px] text-on-surface-variant/40 tracking-widest">BY SUBSCRIBING, YOU AGREE TO OUR PRIVACY POLICY.</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface w-full border-t border-primary/10 mt-32">
+<div class="max-w-7xl mx-auto px-8 py-20 flex flex-col items-center gap-12">
+<img alt="PRASOBHANCK Logo" class="h-6 w-auto opacity-80" src="./logo prasobhanck-02.png"/>
+<div class="flex flex-wrap justify-center gap-12">
+<a class="font-nav-link text-[10px] text-on-surface/50 hover:text-primary transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="font-nav-link text-[10px] text-on-surface/50 hover:text-primary transition-colors duration-300" href="#">Terms of Service</a>
+<a class="font-nav-link text-[10px] text-on-surface/50 hover:text-primary transition-colors duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-nav-link text-[10px] text-on-surface/50 hover:text-primary transition-colors duration-300" href="#">Contact Us</a>
+<a class="font-nav-link text-[10px] text-on-surface/50 hover:text-primary transition-colors duration-300" href="#">The Journal</a>
+</div>
+<div class="flex gap-8 text-primary">
+<a class="material-symbols-outlined hover:scale-95 duration-200" href="#">public</a>
+<a class="material-symbols-outlined hover:scale-95 duration-200" href="#">camera</a>
+<a class="material-symbols-outlined hover:scale-95 duration-200" href="#">play_circle</a>
+</div>
+<p class="font-nav-link text-[10px] text-on-surface/40 mt-8">© 2026 PRASOBHANCK. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal, .reveal-scale");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body></html>
